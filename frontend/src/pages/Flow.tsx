@@ -78,7 +78,7 @@ export function validateFile(file: File): string | null {
   const isPdf = file.type === 'application/pdf'
   if (!isImage && !isPdf) {
     const ext = file.name.includes('.') ? `.${file.name.split('.').pop()}` : 'that'
-    return `We can't read ${ext} files. Please upload a photo (JPG, PNG, HEIC) or a PDF.`
+    return `We can't read ${ext} files. Please upload a photo (JPG or PNG) or a PDF.`
   }
   if (file.size === 0) return 'That file is empty. Please choose another one.'
   if (file.size > MAX_BYTES) return `This file is ${mb(file.size)} MB. The limit is 4 MB — try a smaller photo, or a compressed PDF.`

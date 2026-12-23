@@ -51,7 +51,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What if BillWise read a line wrongly?',
-    a: 'Two independent readers check each line. Lines they disagree on are shown to you before the report, next to the bill image, so you can correct the name, quantity, rate or amount. Lines you skip simply go unchecked.',
+    a: 'Two independent readers check each line. Lines they disagree on are shown to you before the report, so you can correct the name, quantity, rate or amount. Lines you skip simply go unchecked.',
   },
   {
     q: 'Is this legal or medical advice?',
@@ -95,7 +95,7 @@ export default function Landing({ onStart }: { onStart: (file: File | null) => v
           <p className="mt-4 text-[15px] font-semibold text-muted">Checks against NPPA's published ceilings for ~915 medicines and devices.</p>
         </section>
 
-        {/* Media placeholders */}
+        {/* Demo video */}
         {/* Full-width section, 20px side padding; the 1262px inner container matches the reference. */}
         <section className="mt-16 w-full px-5">
           <div className="mx-auto w-full max-w-[1262px]">
@@ -107,11 +107,6 @@ export default function Landing({ onStart }: { onStart: (file: File | null) => v
               preload="metadata"
               aria-label="Product demo: uploading a bill and reading the report"
             />
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <Placeholder label="Screenshot 1 — upload" className="aspect-[4/3]" />
-              <Placeholder label="Screenshot 2 — report" className="aspect-[4/3]" />
-              <Placeholder label="Screenshot 3 — letter" className="aspect-[4/3]" />
-            </div>
           </div>
         </section>
 
@@ -400,18 +395,6 @@ function Nav() {
         </nav>
       </div>
     </header>
-  )
-}
-
-function Placeholder({ label, className = '' }: { label: string; className?: string }) {
-  return (
-    <div
-      role="img"
-      aria-label={`${label} (placeholder)`}
-      className={`flex items-center justify-center rounded-3xl bg-surface text-sm font-medium text-muted ${className}`}
-    >
-      {label}
-    </div>
   )
 }
 
