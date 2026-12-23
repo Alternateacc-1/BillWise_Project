@@ -55,7 +55,8 @@ for its own validation pass. Asymmetric, and deliberate.
 
 ## Thresholds, and why each number
 
-**GST 12%** — medicines attract 5% or 12% and a bill rarely says which. A
+**GST 12%** — most medicines moved to 5% on 22 September 2025, and we have not
+updated this yet. 12% is at least the safe direction to be wrong: a
 HIGHER assumed GST gives a HIGHER permitted price and therefore FEWER flags:
 silence in the ambiguous band. **Known gap:** an inpatient bill may carry no
 GST at all, which makes 12% too generous and under-flags by that margin.

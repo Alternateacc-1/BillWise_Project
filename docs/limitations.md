@@ -93,11 +93,10 @@ apologising for our software.
 
 ---
 
-## 4. We do not know which GST slab applies, so we assume the one that
-##    flags least.
+## 4. We assume 12% GST, and that is now out of date.
 
-Indian medicines attract **either 5% or 12%** GST depending on the
-formulation, and a bill line rarely says which. The NPPA ceiling is quoted
+Most medicines moved from **12% to 5%** GST on 22 September 2025. We still
+assume 12% on every line. The NPPA ceiling is quoted
 **exclusive of tax**, so the maximum legitimate price is `ceiling × (1 + GST)`.
 
 Worked, on paracetamol 500 mg (ceiling ₹0.93) and amoxicillin+clavulanate
@@ -141,18 +140,20 @@ we hold and is not published in a form we could join against the ceiling list.
 
 ## 5. OCR is a hard floor.
 
-The crop-and-re-read pass recovers lines that were marginal. It cannot create
-information that is not in the pixels. A scan bad enough to be unreadable
+No software can recover information that is not in the pixels. A scan bad enough to be unreadable
 stays unreadable, and the honest output is that we could not read it.
 
 ---
 
 ## 6. Brand resolution has a long tail.
 
-249,148 brand names are indexed. India has more, plus hospital-formulary
+We indexed 249,148 brand names. The app ships with the 96,489 whose ingredients
+appear in the ceiling list. India has more, plus hospital-formulary
 items, compounded preparations, and imports. 226 indexed names map to more
 than one salt set — those are flagged ambiguous and can never produce a red
 flag rather than having one arbitrarily picked.
+
+On two real pharmacy bills we tried, none of the ten brand names resolved.
 
 ---
 
@@ -201,7 +202,7 @@ strongest single answer to "why not just use Textract?". A vision model can
 read Devanagari; Textract cannot.
 
 **We have not solved it, and the vision reader alone does not solve it
-either.** Claude would return a drug name in Devanagari, and the matcher
+either.** It would return a drug name in Devanagari, and the matcher
 normalises to uppercase Latin and compares against NPPA data written in
 English. The name would resolve to nothing. A working multilingual path needs
 transliteration between reading and matching, which is not built.
@@ -215,6 +216,28 @@ Textract read the `PARTICULARS` column HEADER as line item 1, shifting every
 drug name onto the next row's numbers — seven rows returned, not one
 correctly attributed. A single reader cannot doubt itself. That is why there
 are two, and why disagreement is treated as a reason to stay silent.
+
+---
+
+## 10. A fair price can still be flagged.
+
+Our six test bills and ten attack bills produce no false flag. These cases,
+found after the hackathon, do:
+
+- **A box counted as one.** A box of 10 azithromycin strips billed as
+  "quantity 1" looks like one very expensive strip. The pack size comes from
+  our brand list, not from the bill. It mostly affects medicines with few
+  tablets in a strip, because for larger strips the 50x guard stops the red
+  flag.
+- **A wrong pack size in the brand list.** Some brands are sold in more than
+  one strip size, and the list keeps only one.
+- **Readings we cannot pair.** If the two readers read a row very
+  differently, each reading counts alone, and one with 95 or more confidence
+  can still be priced.
+- **One reader only.** A confident misreading has nothing to disagree with it.
+
+**What would it take:** no red flag unless the bill, or the user, confirms how
+many tablets the price is for, and both readers saw the line.
 
 ---
 
@@ -386,7 +409,7 @@ second reader had not run at all. It now states how many lines of how many.
 
 ### Sharpened: a hospital inpatient bill may carry NO GST at all
 
-Limit 4 says we do not know which GST slab applies. There is a narrower and
+Limit 4 is about assuming the wrong GST rate. There is a narrower and
 more actionable version of it.
 
 `config.py` argues 12% over 5% on the grounds that a higher assumed GST gives

@@ -17,10 +17,10 @@ you only want to know why the engine behaves the way it does.
 frontend (React + Vite)  ->  API (FastAPI)  ->  pipeline
                                                 ├── Reader     (fixture | Textract | Bedrock vision)
                                                 ├── Verifier   (pure Python)
-                                                ├── Normalizer (dataset lookup + optional Bedrock)
+                                                ├── Normalizer (dataset lookup, pure Python)
                                                 ├── Matcher    (rapidfuzz, pure Python)
                                                 ├── Auditor    (pure Python, always local)
-                                                └── Explainer  (templates | Bedrock)
+                                                └── Explainer  (fixed templates)
                                               store (SQLite | DynamoDB)
                                               blobs (local dir | S3)
 ```
@@ -110,8 +110,8 @@ never have.
 
 ## The one rule that shapes everything else
 
-**The LLM never does arithmetic and never decides a verdict.** Code decides;
-the model explains in prose and normalises names. A language model that is
+**The model never does arithmetic and never decides a verdict.** It only reads
+the bill. Code decides, and every explanation comes from a fixed template. A language model that is
 90% reliable at multiplication is 100% unacceptable at telling someone their
 hospital overcharged them.
 
@@ -258,8 +258,9 @@ a **dispersible** tablet, and NPPA prices release variants separately (plain
 Tablet 100 mg is ₹0.21; the Effervescent/Dispersible/Enteric coated Tablet
 100 mg is ₹0.22). The fix was to treat the release modifier as part of product
 identity, not to weaken the synonym table. `form_modifier` is now a match
-criterion, so a plain tablet can never be measured against a modified-release
-ceiling.
+criterion. When a bill states the modifier, only that variant is used. Most bills
+don't, and then the highest ceiling among the variants is used, which can only
+mean fewer flags.
 
 ### The index
 
@@ -346,7 +347,7 @@ hard correctness requirement.
 
 | Setting | Value | Why |
 |---|---|---|
-| `GST_PERCENT` | 12 | Medicines are 5% or 12% and a bill rarely says which. The ceiling is ex-tax, so a **higher** assumed GST permits a **higher** price and yields **fewer** reds. Assume the taxpayer-favourable slab. |
+| `GST_PERCENT` | 12 | Most medicines moved from 12% to 5% on 22 September 2025; we have not updated this yet. The ceiling is ex-tax, so a **higher** assumed GST permits a **higher** price and yields **fewer** reds. The cost is that we can miss a small overcharge. |
 | `RED_EXCESS_FRACTION` | 0.25 | Below 25% over the cap, a stale price or pack-size ambiguity is a likelier explanation than an overcharge. |
 | `RED_MIN_AMOUNT_AFFECTED` | ₹50 | A few rupees on a strip is not worth a patient's letter. |
 | `RED_MAX_RATIO` | 50x | Above this, assume **our** reading is wrong, not the bill. Real overcharges are small multiples. |

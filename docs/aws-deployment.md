@@ -354,8 +354,7 @@ bill_06.pdf (retail) : ____ of 6 lines correct
 **What each outcome changes:**
 
 - **Mild reads well, heavy fails.** Expected best case. Nothing changes.
-- **Mild reads badly too.** The crop-and-re-read pass becomes load-bearing
-  rather than a nicety, and Bedrock may need to be the primary reader with
+- **Mild reads badly too.** Bedrock may need to be the primary reader with
   Textract as the second opinion rather than the other way round.
 - **bill_06 returns MRP and PACK.** Reading those columns becomes nearly
   free. It would NOT turn that bill green: none of its six medicines is a
@@ -500,11 +499,9 @@ Ground truth to check against — both bills, in full:
 - **Mild scan reads well, heavy scan fails.** The expected, best case. The
   video shows both: a real photo working, and the system saying plainly that
   it could not read the bad one. Nothing changes in the plan.
-- **Both read well.** Even better. We may need a worse scan to demonstrate the
-  re-read pass at all.
+- **Both read well.** Even better.
 - **Mild scan reads badly too.** This is the one that changes things, and I
-  need to know today. It would mean the crop-and-re-read pass is load-bearing
-  rather than a nicety, and possibly that the Bedrock vision reader should be
+  need to know today. It could mean that the Bedrock vision reader should be
   primary with Textract as the second opinion rather than the other way round.
 
 **Whatever the numbers are, they are the numbers.** Do not round them up, and
