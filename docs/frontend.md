@@ -89,7 +89,7 @@ PYTHONIOENCODING=utf-8 python eval/run_eval.py
 
 On a fresh clone that is **253 passed, 48 skipped** and
 `caught 46/46 · missed 0 · FALSE REDS 0`. The skips each name the command that
-enables them; see the README.
+enables them; see [`self-hosting.md`](self-hosting.md).
 
 **`FALSE REDS: 0` is the number that matters.** A false red means the system
 told a patient a charge was wrong when it was not — a hospital or pharmacy

@@ -62,8 +62,12 @@ ruff check backend/ scripts/ eval/ tests/
 `ruff.toml` pins the rule set, so this gives the same answer on every machine
 and every ruff version. It should report no findings.
 
-A few tests will skip until you generate the demo bills. They are synthetic
-and not committed:
+On a fresh clone that is 253 passed and 48 skipped, and each skip names the
+command that enables it. Generating the demo bills (below) and running
+`scripts/stage_lambda.py` takes it to 263 passed, 38 skipped. The last 38 test
+the full 36 MB brand index and need `scripts/fetch_brand_data.py` and
+`scripts/build_brand_index.py`, which download 254k rows; with it, all 301
+pass. The demo bills are synthetic and not committed:
 
 ```bash
 PYTHONIOENCODING=utf-8 python scripts/make_demo_bills.py
